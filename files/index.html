@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Design Club Painter — Where Color Meets Craft</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent1:#4ade80;
+      --accent2:#86efac;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: 'Poppins',system-ui,Segoe UI,Roboto,Helvetica,Arial; background: linear-gradient(180deg,var(--bg) 0%, #071124 60%); color:#e6eef8; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:20px 40px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:grid;place-items:center;font-weight:800;color:#10202b;font-family:'Playfair Display',serif}
+    .brand h1{font-size:18px;margin:0}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+    .nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+
+    .hero{display:grid;grid-template-columns:1fr 460px;gap:40px;padding:60px 40px;align-items:center}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:28px;border-radius:16px;box-shadow:0 6px 30px rgba(2,6,23,0.6);backdrop-filter: blur(6px)}
+    .kicker{display:inline-block;background:linear-gradient(90deg,var(--accent2),var(--accent1));padding:6px 12px;border-radius:999px;color:#08152a;font-weight:700;font-size:12px}
+    h2{font-family:'Playfair Display',serif;font-size:40px;margin:14px 0 6px;line-height:1.02}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .cta{display:flex;gap:12px;margin-top:14px}
+    .btn{padding:12px 18px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),#ff9b6a);color:#071124}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .features{display:flex;gap:12px;margin-top:20px}
+    .feature{background:var(--glass);padding:12px;border-radius:10px;flex:1;color:var(--muted);font-size:14px}
+
+    /* Right column "palette" */
+    .palette{background:linear-gradient(145deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+    .palette .preview{height:260px;border-radius:12px;background:linear-gradient(120deg,#ffe7d0,#ffd166,#ff7a59);position:relative;overflow:hidden}
+    .palette .preview:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08), transparent 10%)}
+    .swatches{display:flex;gap:8px;align-items:center}
+    .sw{width:40px;height:40px;border-radius:8px;box-shadow:0 4px 18px rgba(2,6,23,0.6)}
+
+    /* Gallery */
+    .gallery{padding:36px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+    .art{height:140px;border-radius:8px;background:linear-gradient(135deg,#ff9b6a,#ffd166);display:flex;align-items:flex-end;justify-content:flex-start;padding:12px;color:#071124;font-weight:800}
+    .meta{margin-top:10px;color:var(--muted);font-size:13px}
+
+    /* About & CTA */
+    .about{display:flex;gap:24px;padding:36px 40px;align-items:center}
+    .about .text{flex:1}
+    .about .signup{width:320px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:12px}
+    .input{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;margin-bottom:10px}
+
+    /* Footer */
+    footer{padding:24px 40px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;padding:36px 18px}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .nav{padding:12px 18px}
+    }
+    @media (max-width:520px){
+      .gallery{grid-template-columns:1fr}
+      h2{font-size:28px}
+      .logo{width:44px;height:44px}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">
+      <div class="logo">DC</div>
+      <div>
+        <h1>Design Club</h1>
+        <p>Painter • Workshops • Exhibits</p>
+      </div>
+    </div>
+    <div>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#join">Join</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-card">
+      <span class="kicker">NEW — Spring Workshops</span>
+      <h2>Where color meets craft.<br/><span style="color:var(--accent2)">Design Club Painter</span></h2>
+      <p class="lead">Join fellow creators to learn, collaborate, and exhibit. We host weekend workshops, studio nights, and guided projects for all skill levels.</p>
+
+      <div class="cta">
+        <button class="btn btn-primary">Join a Workshop</button>
+        <button class="btn btn-ghost">View Schedule</button>
+      </div>
+
+      <div class="features">
+        <div class="feature">🎨 Live demos & guided projects</div>
+        <div class="feature">🧑‍🏫 Mentors & peer critiques</div>
+        <div class="feature">🏛 Exhibitions & community shows</div>
+      </div>
+
+      <div style="margin-top:18px;color:var(--muted);font-size:13px">Next meetup: <strong style="color:var(--accent1)">Saturday, April 12 • 4PM</strong></div>
+    </div>
+
+    <aside class="palette">
+      <div class="preview"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-weight:700">Palette: Sunset Mix</div>
+          <div style="color:var(--muted);font-size:13px">A warm, playful set for landscapes and portraits</div>
+        </div>
+        <div class="swatches">
+          <div class="sw" style="background:#ff7a59"></div>
+          <div class="sw" style="background:#ffd166"></div>
+          <div class="sw" style="background:#ffefc2"></div>
+          <div class="sw" style="background:#7bd389"></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <button class="btn btn-primary">Explore Projects</button>
+        <button class="btn btn-ghost">Watch a Demo</button>
+      </div>
+    </aside>
+  </section>
+
+  <section id="gallery" class="gallery">
+    <div class="card">
+      <div class="art">Ocean Study</div>
+      <div class="meta">Acrylic • 18" x 24" • by Asha</div>
+    </div>
+    <div class="card">
+      <div class="art" style="background:linear-gradient(135deg,#9be7ff,#7bd389)">Portrait • Emil</div>
+      <div class="meta">Oil • 20" x 30" • Workshop piece</div>
+    </div>
+    <div class="card">
+      <div class="art" style="background:linear-gradient(135deg,#ffd166,#ff7a59)">Street Vibes</div>
+      <div class="meta">Mixed media • 16" x 20"</div>
+    </div>
+    <div class="card">
+      <div class="art" style="background:linear-gradient(135deg,#d6c7ff,#ffefc2)">Quiet Noon</div>
+      <div class="meta">Watercolor • 12" x 16"</div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="text">
+      <h3 style="margin:0 0 8px">About Design Club Painter</h3>
+      <p style="color:var(--muted);margin:0">Design Club Painter is a community of artists who believe in hands-on learning. From quick 2-hour tutorials to month-long projects, we help painters build a body of work and gain confidence exhibiting in local shows.</p>
+
+      <ul style="color:var(--muted);margin-top:10px">
+        <li>Beginner-friendly lessons</li>
+        <li>Material kits and discounted supplies</li>
+        <li>Portfolio reviews and exhibition help</li>
+      </ul>
+    </div>
+
+    <div class="signup" id="join">
+      <div style="font-weight:700;margin-bottom:8px">Join the club</div>
+      <input class="input" placeholder="Your name" />
+      <input class="input" placeholder="Email address" />
+      <button class="btn btn-primary" style="width:100%">Sign Up</button>
+      <div style="color:var(--muted);font-size:13px;margin-top:10px">We send occasional updates — no spam.</div>
+    </div>
+  </section>
+
+  <footer>
+    <div>© Design Club Painter 2025 • Crafted with ❤️</div>
+    <div style="color:var(--muted)">Follow us • Instagram • Twitter • Dribbble</div>
+  </footer>
+</body>
+</html>
+
